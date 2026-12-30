@@ -3,6 +3,8 @@
 《Web 技术及应用开发》期末大作业  
 云南大学软件学院 · 网络空间安全 · 王灿（20241120156）
 
+**GitHub 仓库：** <https://github.com/Acurse8/qingliji-campus-market>
+
 一个面向校园的二手闲置交易平台：用 Vue 3 + Tailwind CSS 构建单页前端，用 Node.js + Express + SQLite 提供 RESTful API，覆盖「发布—发现—沟通—成交—管理」的完整闭环。
 
 ![首页](docs/screenshots/home-top.png)
