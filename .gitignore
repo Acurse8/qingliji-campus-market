@@ -1,0 +1,11 @@
+node_modules/
+dist/
+server/data/*.db
+server/data/*.db-*
+.env
+.DS_Store
+*.log
+docs/screenshots/*.tmp.png
+docs/screenshots/test-run/
+tests/node_modules/
+.dsh-office-*/

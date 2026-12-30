@@ -1,0 +1,17 @@
+{
+  "name": "qingliji-campus-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "青鲤集 · 校园闲置物品交易平台（Web 技术及应用开发 期末大作业）",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "install:tests": "npm --prefix tests install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix server run start",
+    "test:api": "node server/scripts/smoke-test.mjs",
+    "test:ui": "node tests/ui-smoke.mjs"
+  }
+}

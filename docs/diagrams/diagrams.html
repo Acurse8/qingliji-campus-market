@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>青鲤集 · 报告配图</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #fff;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        color: #143c32;
+      }
+      .diagram {
+        width: 980px;
+        margin: 0 auto 40px;
+        padding: 30px 32px;
+        background: #fffdf8;
+        border: 1px solid #e6ddcb;
+        border-radius: 22px;
+      }
+      .box {
+        min-width: 0;
+        padding: 10px 10px;
+        border: 1.5px solid #c8dcd3;
+        border-radius: 14px;
+        background: #f2f8f5;
+        text-align: center;
+        line-height: 1.45;
+      }
+      .box b { display: block; font-size: 18px; font-weight: 700; }
+      .box small { display: block; margin-top: 4px; font-size: 13.5px; color: #4a6a60; line-height: 1.4; }
+      .box.green { background: #eaf4ef; border-color: #b7d4c7; }
+      .box.amber { background: #fdf3e3; border-color: #ebce9c; }
+      .box.blue { background: #edf4fa; border-color: #c2d5e6; }
+      .box.coral { background: #fbede8; border-color: #efc5b9; }
+      .box.cream { background: #f8f4ea; border-color: #e2d8c4; }
+
+      /* 1. 功能结构图 */
+      .func-root { width: 420px; margin: 0 auto; }
+      .func-root .box { font-size: 21px; padding: 15px 18px; background: #143c32; border-color: #143c32; color: #f8f4ea; }
+      .func-root .box b { font-size: 21px; }
+      .func-root .box small { color: #cfe2d8; font-size: 14px; }
+      .branch-line { width: 2px; height: 28px; background: #a9c4b8; margin: 0 auto; }
+      .func-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; padding-top: 20px; }
+      .func-cols::before {
+        content: "";
+        position: absolute;
+        left: 12.5%;
+        right: 12.5%;
+        top: 0;
+        height: 2px;
+        background: #a9c4b8;
+      }
+      .func-col { position: relative; }
+      .func-col::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -20px;
+        width: 2px;
+        height: 20px;
+        background: #a9c4b8;
+      }
+      .func-col .box { padding: 13px 10px; }
+      .func-col ul {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0 4px;
+        font-size: 15.5px;
+        line-height: 1.9;
+        color: #35594e;
+      }
+      .func-col li::before { content: "·"; margin-right: 7px; color: #1f7a5c; font-weight: 700; }
+      .func-note { margin-top: 20px; text-align: center; font-size: 14px; color: #6a7f77; }
+
+      /* 2/4. 分层图 */
+      .layer { display: grid; grid-template-columns: 138px 1fr; gap: 14px; align-items: stretch; }
+      .layer-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 14px;
+        background: #143c32;
+        color: #f8f4ea;
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .layer-label b { font-size: 18px; letter-spacing: 0.06em; }
+      .layer-label small { font-size: 13px; color: #bcd7ca; }
+      .layer-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .layer-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 9px 0 9px 152px;
+        color: #7a958a;
+        font-size: 13.5px;
+      }
+      .layer-arrow b { font-size: 20px; line-height: 1; color: #1f7a5c; }
+      .layer-arrow span { background: #f4efe3; border-radius: 999px; padding: 3px 11px; }
+      .arch-note, .flow-note {
+        margin-top: 18px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: #f4efe3;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #536a61;
+        text-align: center;
+      }
+
+      /* 3. 订单状态图 */
+      .flow { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
+      .state { flex: 1; padding: 16px 12px; border-radius: 16px; text-align: center; border: 1.5px solid; }
+      .state b { display: block; font-size: 19px; font-weight: 700; }
+      .state small { display: block; margin-top: 5px; font-size: 13.5px; color: #4b655c; line-height: 1.5; }
+      .state.pending { background: #fdf3e3; border-color: #e7c891; }
+      .state.accepted { background: #edf4fa; border-color: #bdd3e4; }
+      .state.completed { background: #eaf4ef; border-color: #b3d1c4; }
+      .state.rejected, .state.cancelled { background: #f1eee8; border-color: #d9d1c1; }
+      .flow-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 112px; gap: 3px; }
+      .flow-arrow span { font-size: 14px; color: #5c746b; white-space: nowrap; }
+      .flow-arrow b { font-size: 24px; color: #1f7a5c; line-height: 1; }
+      .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+      .branch-card {
+        border: 1.5px dashed #d4c9b5;
+        border-radius: 16px;
+        padding: 13px 16px;
+        background: #faf7ef;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #51675e;
+      }
+      .branch-card b { color: #143c32; }
+      .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #e3ede8; color: #1f7a5c; font-size: 13px; margin: 0 2px; }
+
+      #logo-wrap { display: inline-block; background: transparent; }
+    </style>
+  </head>
+  <body>
+    <!-- 1. 功能结构图 -->
+    <div class="diagram" id="func">
+      <div class="func-root">
+        <div class="box"><b>青鲤集 · 校园闲置交易平台</b><small>Vue 3 SPA + Node.js REST API</small></div>
+      </div>
+      <div class="branch-line"></div>
+      <div class="func-cols">
+        <div class="func-col">
+          <div class="box green"><b>用户与认证</b></div>
+          <ul>
+            <li>注册 / 登录 / 退出</li>
+            <li>JWT 登录态维持</li>
+            <li>个人资料维护</li>
+            <li>普通用户与管理员角色</li>
+          </ul>
+        </div>
+        <div class="func-col">
+          <div class="box green"><b>闲置管理</b></div>
+          <ul>
+            <li>发布 / 编辑 / 删除</li>
+            <li>上架 / 下架</li>
+            <li>关键词搜索与组合筛选</li>
+            <li>分类、价格、热度排序</li>
+          </ul>
+        </div>
+        <div class="func-col">
+          <div class="box green"><b>交易与沟通</b></div>
+          <ul>
+            <li>收藏 / 取消收藏</li>
+            <li>发起预订与订单流转</li>
+            <li>围绕物品的私信会话</li>
+            <li>交易记录与状态提示</li>
+          </ul>
+        </div>
+        <div class="func-col">
+          <div class="box green"><b>个人中心与运营</b></div>
+          <ul>
+            <li>我的发布 / 我买到的</li>
+            <li>我卖出的 / 我的收藏</li>
+            <li>数据看板与分类统计</li>
+            <li>用户列表与商品上下架</li>
+          </ul>
+        </div>
+      </div>
+      <div class="func-note">系统功能围绕“发布—发现—沟通—成交”的校园闲置流转闭环组织</div>
+    </div>
+
+    <!-- 2. 系统架构图 -->
+    <div class="diagram" id="arch">
+      <div class="layer">
+        <div class="layer-label"><b>表现层</b><small>Vue 3 SPA</small></div>
+        <div class="layer-boxes">
+          <div class="box green"><b>页面 Views</b><small>首页 / 集市 / 详情 / 发布 / 个人中心 / 看板</small></div>
+          <div class="box green"><b>组件 Components</b><small>ItemCard / ChatPanel / UiModal / MarketFilters</small></div>
+          <div class="box green"><b>路由 Router</b><small>Vue Router · 登录与角色守卫</small></div>
+          <div class="box green"><b>状态与样式</b><small>Pinia auth · Tailwind CSS 设计变量</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><span>AJAX / fetch</span><b>↕</b><span>REST + JSON</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>通信层</b><small>HTTP / JSON</small></div>
+        <div class="layer-boxes">
+          <div class="box amber"><b>统一请求封装</b><small>api/http.js · GET / POST / PUT / PATCH / DELETE</small></div>
+          <div class="box amber"><b>身份凭证</b><small>Authorization: Bearer &lt;JWT&gt;</small></div>
+          <div class="box amber"><b>数据格式</b><small>请求体与响应体均为 JSON</small></div>
+          <div class="box amber"><b>错误处理</b><small>401 登录失效 · 统一 message 提示</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><span>Express 路由</span><b>↕</b><span>中间件与参数校验</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>服务层</b><small>Node.js + Express 5</small></div>
+        <div class="layer-boxes">
+          <div class="box blue"><b>认证与用户</b><small>bcryptjs 哈希 · JWT 签发与校验</small></div>
+          <div class="box blue"><b>闲置与收藏</b><small>列表查询 · 发布编辑 · 上下架</small></div>
+          <div class="box blue"><b>订单与私信</b><small>预订状态机 · 会话消息</small></div>
+          <div class="box blue"><b>统计与管理</b><small>公开统计 · 管理端看板与操作</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><span>node:sqlite</span><b>↕</b><span>SQL 读写与事务式更新</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>数据层</b><small>SQLite</small></div>
+        <div class="layer-boxes">
+          <div class="box cream"><b>users</b><small>账号、角色、校区、联系方式</small></div>
+          <div class="box cream"><b>items / favorites</b><small>闲置信息与用户收藏关系</small></div>
+          <div class="box cream"><b>orders</b><small>买卖双方与订单状态</small></div>
+          <div class="box cream"><b>messages</b><small>物品维度的私信记录</small></div>
+        </div>
+      </div>
+      <div class="arch-note">开发环境：Vite :5173 通过 /api 代理访问 Express :3001 ｜ 生产环境：Express 静态托管 web/dist 并同时提供 /api</div>
+    </div>
+
+    <!-- 3. 订单状态图 -->
+    <div class="diagram" id="order-flow">
+      <div class="flow">
+        <div class="state pending"><b>待卖家确认</b><small>pending<br />物品：在售 on_sale</small></div>
+        <div class="flow-arrow"><span>卖家接受</span><b>→</b></div>
+        <div class="state accepted"><b>已接受 · 待成交</b><small>accepted<br />物品：已预订 reserved</small></div>
+        <div class="flow-arrow"><span>买家或卖家确认完成</span><b>→</b></div>
+        <div class="state completed"><b>已完成</b><small>completed<br />物品：已售出 sold</small></div>
+      </div>
+      <div class="branch">
+        <div class="branch-card">
+          <b>拒绝分支：</b>卖家拒绝 → <span class="pill">已拒绝 rejected</span><br />
+          物品保持 <b>on_sale</b>，其他同学可继续预订。
+        </div>
+        <div class="branch-card">
+          <b>取消分支：</b>买家取消 / 任一方取消 → <span class="pill">已取消 cancelled</span><br />
+          若物品处于 <b>reserved</b>，自动恢复为 <b>on_sale</b>。
+        </div>
+      </div>
+      <div class="flow-note">所有状态转换由服务端按“当前状态 + 操作者身份”校验，前端只展示当前允许的操作，避免越权与状态错乱</div>
+    </div>
+
+    <!-- 4. 前端分层结构图 -->
+    <div class="diagram" id="frontend">
+      <div class="layer">
+        <div class="layer-label"><b>页面层</b><small>src/views</small></div>
+        <div class="layer-boxes">
+          <div class="box green"><b>公共页面</b><small>HomeView · MarketView · ItemDetailView</small></div>
+          <div class="box green"><b>交易页面</b><small>PublishView · 表单校验与卡片预览</small></div>
+          <div class="box green"><b>用户页面</b><small>AccountView · LoginView · RegisterView</small></div>
+          <div class="box green"><b>管理页面</b><small>AdminView · NotFoundView</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><b>↕</b><span>props / events / slots</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>组件层</b><small>src/components</small></div>
+        <div class="layer-boxes">
+          <div class="box amber"><b>布局组件</b><small>AppHeader · AppFooter</small></div>
+          <div class="box amber"><b>展示组件</b><small>ItemCard · ItemCover · EmptyState · SkeletonCard</small></div>
+          <div class="box amber"><b>交互组件</b><small>MarketFilters · UiModal · ConfirmDialog</small></div>
+          <div class="box amber"><b>业务组件</b><small>AuthShell · ChatPanel · ToastHost</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><b>↕</b><span>状态读取与事件派发</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>状态层</b><small>stores / composables</small></div>
+        <div class="layer-boxes">
+          <div class="box blue"><b>Pinia auth store</b><small>token · user · login / logout / restore</small></div>
+          <div class="box blue"><b>Vue Router</b><small>懒加载路由 · requiresAuth / requiresAdmin</small></div>
+          <div class="box blue"><b>useToast</b><small>全局轻提示队列</small></div>
+          <div class="box blue"><b>utils / constants</b><small>价格时间格式化 · 分类与状态映射</small></div>
+        </div>
+      </div>
+      <div class="layer-arrow"><b>↕</b><span>调用 api 模块</span></div>
+      <div class="layer">
+        <div class="layer-label"><b>通信层</b><small>src/api/http.js</small></div>
+        <div class="layer-boxes">
+          <div class="box cream"><b>request(path, options)</b><small>统一构造请求与 JSON 序列化</small></div>
+          <div class="box cream"><b>自动携带 Token</b><small>从 localStorage 读取并写入请求头</small></div>
+          <div class="box cream"><b>响应解析</b><small>解析 JSON，失败时抛出 message</small></div>
+          <div class="box cream"><b>401 事件</b><small>触发全局退出登录与提示</small></div>
+        </div>
+      </div>
+      <div class="arch-note">视图只负责展示与收集输入，业务规则与网络请求分别收敛到组件、状态层与 api 模块，便于维护与测试</div>
+    </div>
+
+    <!-- Logo -->
+    <div id="logo-wrap">
+      <img src="../../web/public/favicon.svg" width="180" height="180" alt="青鲤集" />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+﻿{
+  "name": "qingliji-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "青鲤集端到端界面测试（Playwright-core + 本机 Edge/Chrome）",
+  "scripts": {
+    "test": "node ui-smoke.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
