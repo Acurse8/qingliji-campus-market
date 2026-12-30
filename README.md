@@ -81,7 +81,7 @@ qingliji-campus-market/
 
 ## 快速开始
 
-环境要求：**Node.js ≥ 22.5（推荐 24）**，Windows / macOS / Linux 均可；现代浏览器（Edge / Chrome / Firefox / Safari）。项目默认使用 3001 与 5173 端口。
+环境要求：**Node.js 24 或更高（实测 24.21.0）**，Windows / macOS / Linux 均可；现代浏览器（Edge / Chrome / Firefox / Safari）。项目使用 Node.js 内置的 `node:sqlite`，更早的 Node 版本可能需要额外的实验参数，建议直接使用 Node 24。项目默认使用 3001 与 5173 端口。
 
 ```bash
 # 1. 安装前后端依赖
